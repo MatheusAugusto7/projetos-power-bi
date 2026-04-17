@@ -1,0 +1,75 @@
+table 'Cadastro Lojas'
+	lineageTag: 45411e90-40fb-4ee5-ac9b-d875438eec78
+
+	column 'Id Loja'
+		dataType: int64
+		formatString: 0
+		lineageTag: 82f5168e-fd34-4d3b-8f17-20a5b72eb767
+		summarizeBy: none
+		sourceColumn: Id Loja
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pais
+		dataType: string
+		lineageTag: cfab86f1-aef4-44a1-80cd-501091a8ddfb
+		summarizeBy: none
+		sourceColumn: Pais
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continente
+		dataType: string
+		lineageTag: c5691735-dd84-4f34-a3d1-d2d36447e1d9
+		dataCategory: Continent
+		summarizeBy: none
+		sourceColumn: Continente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cidade
+		dataType: string
+		lineageTag: db94516b-9c61-42a5-b8b8-5bd6eb4ab984
+		summarizeBy: none
+		sourceColumn: Cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Loja'
+		dataType: string
+		lineageTag: 2a5ba836-3f76-448a-92bd-638f47823e2c
+		summarizeBy: none
+		sourceColumn: Tipo Loja
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gerente
+		dataType: string
+		lineageTag: a8853da3-aca4-4e40-bf06-89ac0fa887ea
+		summarizeBy: none
+		sourceColumn: Gerente
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Cadastro Lojas' = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\matheus\Desktop\01-08 - Curso Básico Power BI 2025 - Aula 1 - Introdução ao Power BI\Cadastro Lojas.xlsx"), null, false),
+				    Planilha1_sheet = Fonte{[Item="Planilha1",Kind="Sheet"]}[Data],
+				    FilterNullAndWhitespace = each List.Select(_, each _ <> null and (not (_ is text) or Text.Trim(_) <> "")),
+				    #"Linhas Superiores Removidas" = Table.Skip(Planilha1_sheet, each try List.IsEmpty(List.Skip(FilterNullAndWhitespace(Record.FieldValues(_)), 1)) otherwise false),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Linhas Superiores Removidas", List.Select(Table.ColumnNames(#"Linhas Superiores Removidas"), each try not List.IsEmpty(FilterNullAndWhitespace(Table.Column(#"Linhas Superiores Removidas", _))) otherwise true)),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Outras Colunas Removidas", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Id Loja", Int64.Type}, {"Localidade", type text}, {"Cidade", type text}, {"Tipo Loja", type text}, {"Nome Gerente", type text}, {"Sobrenome Gerente", type text}}),
+				    #"Dividir Coluna por Delimitador" = Table.SplitColumn(#"Tipo Alterado", "Localidade", Splitter.SplitTextByDelimiter(" - ", QuoteStyle.Csv), {"Localidade.1", "Localidade.2"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Dividir Coluna por Delimitador",{{"Localidade.1", type text}, {"Localidade.2", type text}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado1",{{"Localidade.1", "Pais"}, {"Localidade.2", "Continente"}}),
+				    #"Colunas Mescladas" = Table.CombineColumns(#"Colunas Renomeadas",{"Nome Gerente", "Sobrenome Gerente"},Combiner.CombineTextByDelimiter(" ", QuoteStyle.None),"Gerente")
+				in
+				    #"Colunas Mescladas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

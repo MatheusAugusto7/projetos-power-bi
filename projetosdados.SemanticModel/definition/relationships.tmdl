@@ -1,0 +1,22 @@
+relationship 47df7eee-391a-4802-a0e7-062cc50dfe58
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Cadastro clientes'.'Data de Nacimento'
+	toColumn: LocalDateTable_e7d198f3-328c-457b-89f1-c5670f8695af.Date
+
+relationship 443ebd25-d735-4ec5-8d89-7f8f39331cd4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Basedevendas.'Data Venda'
+	toColumn: LocalDateTable_70e64bb8-8511-46f9-94f0-e6cafb2ab6ff.Date
+
+relationship AutoDetected_82ce1ac7-dfe3-48a9-aa27-2b26f55de8a1
+	fromColumn: Basedevendas.'Id Loja'
+	toColumn: 'Cadastro Lojas'.'Id Loja'
+
+relationship AutoDetected_722d16c1-58a6-4409-800d-8f8404c12d7e
+	fromColumn: Basedevendas.'Id Cliente'
+	toColumn: 'Cadastro clientes'.'Id Cliente'
+
+relationship AutoDetected_ab4be98b-fc95-40dc-a5c2-e3e658dcb1eb
+	fromColumn: Basedevendas.'Id Produto'
+	toColumn: 'Cadastro Produto'.'Id Produto'
+

@@ -1,0 +1,42 @@
+expression 2022 =
+		let
+		    Fonte = Excel.Workbook(File.Contents("C:\Users\matheus\Desktop\01-08 - Curso Básico Power BI 2025 - Aula 1 - Introdução ao Power BI\Base Vendas - 2022.xlsx"), null, true),
+		    #"2022_Sheet" = Fonte{[Item="2022",Kind="Sheet"]}[Data],
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"2022_Sheet", [PromoteAllScalars=true]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Data Venda", type date}, {"Id Loja", Int64.Type}, {"Id Produto", Int64.Type}, {"Id Cliente", Int64.Type}, {"Qtd. Vendida", Int64.Type}, {"Qtd. Devolvida", Int64.Type}, {"Preco Unitario", Int64.Type}})
+		in
+		    #"Tipo Alterado"
+	lineageTag: 2b74ce11-e127-4ff6-8714-814e1308268e
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 2023 =
+		let
+		    Fonte = Excel.Workbook(File.Contents("C:\Users\matheus\Desktop\01-08 - Curso Básico Power BI 2025 - Aula 1 - Introdução ao Power BI\Base Vendas - 2023.xlsx"), null, true),
+		    #"2023_Sheet" = Fonte{[Item="2023",Kind="Sheet"]}[Data],
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"2023_Sheet", [PromoteAllScalars=true]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Data Venda", type date}, {"Id Loja", Int64.Type}, {"Id Produto", Int64.Type}, {"Id Cliente", Int64.Type}, {"Qtd. Vendida", Int64.Type}, {"Qtd. Devolvida", Int64.Type}, {"Preco Unitario", Int64.Type}})
+		in
+		    #"Tipo Alterado"
+	lineageTag: 46e48882-8319-4e88-9fc4-62ff3d01967d
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 2024 =
+		let
+		    Fonte = Excel.Workbook(File.Contents("C:\Users\matheus\Desktop\01-08 - Curso Básico Power BI 2025 - Aula 1 - Introdução ao Power BI\Base Vendas - 2024.xlsx"), null, true),
+		    #"2024_Sheet" = Fonte{[Item="2024",Kind="Sheet"]}[Data],
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"2024_Sheet", [PromoteAllScalars=true]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Data Venda", type date}, {"Id Loja", Int64.Type}, {"Id Produto", Int64.Type}, {"Id Cliente", Int64.Type}, {"Qtd. Vendida", Int64.Type}, {"Qtd. Devolvida", Int64.Type}, {"Preco Unitario", Int64.Type}})
+		in
+		    #"Tipo Alterado"
+	lineageTag: c9e88085-4e10-4652-8935-550edf7f5084
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

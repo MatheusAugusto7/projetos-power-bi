@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 288.96127372710521,
+            "y": 0
+          },
+          "nodeIndex": "Cadastro Lojas",
+          "nodeLineageTag": "45411e90-40fb-4ee5-ac9b-d875438eec78",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 277.86697015545633
+          },
+          "nodeIndex": "Basedevendas",
+          "nodeLineageTag": "df9a65f3-d64a-4f95-94be-92c05eca35d7",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 581.59577426285784,
+            "y": 0
+          },
+          "nodeIndex": "Cadastro clientes",
+          "nodeLineageTag": "a45034ec-b13f-4ea1-967f-7d5111244f99",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "Cadastro Produto",
+          "nodeLineageTag": "297ebae2-63a0-46d3-aaa6-0c90998ab566",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

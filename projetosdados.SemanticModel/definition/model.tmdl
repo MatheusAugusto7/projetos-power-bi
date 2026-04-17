@@ -1,0 +1,24 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Cadastro Lojas","Cadastro clientes","Cadastro Produto","2022","2023","2024","Basedevendas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Cadastro Lojas'
+ref table 'Cadastro clientes'
+ref table DateTableTemplate_64822f69-e451-47d4-8b4b-0dd39d6afd15
+ref table LocalDateTable_e7d198f3-328c-457b-89f1-c5670f8695af
+ref table 'Cadastro Produto'
+ref table Basedevendas
+ref table LocalDateTable_70e64bb8-8511-46f9-94f0-e6cafb2ab6ff
+
+ref cultureInfo pt-BR
+

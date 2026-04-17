@@ -1,0 +1,73 @@
+table 'Cadastro Produto'
+	lineageTag: 297ebae2-63a0-46d3-aaa6-0c90998ab566
+
+	column 'Id Produto'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c868282-66ca-419a-a283-5906527787bc
+		summarizeBy: none
+		sourceColumn: Id Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome Produto'
+		dataType: string
+		lineageTag: 8d228210-c1a3-490f-b7a8-398005de2b58
+		summarizeBy: none
+		sourceColumn: Nome Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		dataType: string
+		lineageTag: e8bcfaf2-fb19-49a6-8c1a-b2808d376d5f
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column Marca
+		dataType: string
+		lineageTag: 12d8a602-5cdc-4618-a955-5a2eccedcf6a
+		summarizeBy: none
+		sourceColumn: Marca
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Preço Unit.'
+		dataType: double
+		lineageTag: a310c6c2-9b1e-4a5f-a1d6-62fe110739fb
+		summarizeBy: none
+		sourceColumn: Preço Unit.
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Custo Unit.'
+		dataType: double
+		lineageTag: 12fdd92b-07c4-4820-8d22-527436e246d7
+		summarizeBy: none
+		sourceColumn: Custo Unit.
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Cadastro Produto' = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\matheus\Desktop\01-08 - Curso Básico Power BI 2025 - Aula 1 - Introdução ao Power BI\Cadastro Produto.xlsx"), null, true),
+				    Produto_Sheet = Fonte{[Item="Produto",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Produto_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Id Produto", Int64.Type}, {"Nome Produto", type text}, {"Categoria", type text}, {"Marca", type text}, {"Preço Unit.", Int64.Type}, {"Custo Unit.", Int64.Type}}),
+				    #"Coluna dividida" = Table.TransformColumns(#"Tipo Alterado", {{"Preço Unit.", each _ / 100, type number}}),
+				    #"Coluna dividida1" = Table.TransformColumns(#"Coluna dividida", {{"Custo Unit.", each _ / 100, type number}})
+				in
+				    #"Coluna dividida1"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

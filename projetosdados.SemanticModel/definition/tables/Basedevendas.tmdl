@@ -1,0 +1,140 @@
+table Basedevendas
+	lineageTag: df9a65f3-d64a-4f95-94be-92c05eca35d7
+
+	measure 'Total vendas' = ```
+			SUM(Basedevendas[Qtd. Vendida]) 
+			```
+		formatString: 0
+		lineageTag: f3446532-5db9-40ba-ae76-f3da397bbaa2
+
+	measure 'Total devoluçoes' = ```
+			SUM(Basedevendas[Qtd. Devolvida]) 
+			```
+		formatString: 0
+		lineageTag: f31432b0-6da8-4c3f-bade-48b60da91f47
+
+	measure '% Devoluçoes' = [Total devoluçoes]/ [Total vendas]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 61203fd8-3249-4490-b5da-b4676a2b9c6b
+
+	measure 'Fat total' = SUM(Basedevendas[Fat vendas])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: ff6f9d31-e880-4100-b629-2583fbf31d05
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Ticket Médio' = ```
+			AVERAGE(Basedevendas[Fat vendas]) 
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 014969a4-a50b-4e37-b197-a08d8a44b893
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Vendas Online' = CALCULATE(SUM(Basedevendas[Qtd. Vendida]),'Cadastro Lojas'[Tipo Loja] ="online")
+		formatString: 0
+		lineageTag: 889b16c5-a5b5-440f-98b7-dfe300f9c88b
+
+	measure '% Vendas online' = [Vendas Online]/[Total vendas]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 87d34dd0-f9ad-4324-b604-845fda089b14
+
+	measure 'Qtd clientes' = DISTINCTCOUNT(Basedevendas[Id Cliente])
+		formatString: 0
+		lineageTag: 5d59c230-eed2-437b-8440-4c406bdb821c
+
+	column 'Data Venda'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b04a3f00-54ab-4edf-9010-fd5ada469294
+		summarizeBy: none
+		sourceColumn: Data Venda
+
+		variation Variation
+			isDefault
+			relationship: 443ebd25-d735-4ec5-8d89-7f8f39331cd4
+			defaultHierarchy: LocalDateTable_70e64bb8-8511-46f9-94f0-e6cafb2ab6ff.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Id Loja'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3132f02d-20e4-4c0d-baf3-09f278977ce9
+		summarizeBy: none
+		sourceColumn: Id Loja
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id Produto'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d504232-9e63-45ef-b184-8065f4a14f78
+		summarizeBy: none
+		sourceColumn: Id Produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id Cliente'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f96cfc0-19f8-43d1-93f2-152190fd3cd0
+		summarizeBy: none
+		sourceColumn: Id Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd. Vendida'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c83b9d7-10fd-4b6c-8587-8b637d230dea
+		summarizeBy: sum
+		sourceColumn: Qtd. Vendida
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd. Devolvida'
+		dataType: int64
+		formatString: 0
+		lineageTag: bb726433-c5ee-4c47-a1e2-5135b86a33ee
+		summarizeBy: sum
+		sourceColumn: Qtd. Devolvida
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Preco Unitario'
+		dataType: double
+		formatString: 0
+		lineageTag: 5908fc24-1166-4645-ac16-ad1c691b2f76
+		summarizeBy: sum
+		sourceColumn: Preco Unitario
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fat vendas'
+		dataType: double
+		lineageTag: c5afee0a-efd9-42a3-a1de-e6da87f4465a
+		summarizeBy: sum
+		sourceColumn: Fat vendas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Basedevendas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.Combine({#"2022", #"2023", #"2024"}),
+				    #"Coluna dividida" = Table.TransformColumns(Fonte, {{"Preco Unitario", each _ / 100, type number}}),
+				    #"Multiplicação Inserida" = Table.AddColumn(#"Coluna dividida", "Multiplicação", each [Qtd. Vendida] * [Preco Unitario], type number),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Multiplicação Inserida",{{"Multiplicação", "Fat vendas"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
